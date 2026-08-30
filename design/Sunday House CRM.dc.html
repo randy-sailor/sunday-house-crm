@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#171310;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#1B1712}
+a{color:#B8823A;text-decoration:none}a:hover{color:#8F6221;text-decoration:underline}
+::placeholder{color:rgba(27,23,18,.35)}
+</style>
+</helmet>
+<div style="display:flex;height:100vh;min-height:720px;overflow:hidden;background:#F1EDE3">
+  <!-- SIDEBAR -->
+  <div style="width:236px;flex:none;background:#171310;color:#EDE7DA;display:flex;flex-direction:column;padding:28px 0 20px">
+    <div style="padding:0 26px 26px;border-bottom:1px solid rgba(237,231,218,.12)">
+      <div style="font:500 15px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.18em">SUNDAY_HOUSE</div>
+      <div style="font:400 9.5px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.22em;color:rgba(237,231,218,.4);margin-top:8px">PRODUCTION CRM — DRAFT</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2px;padding:20px 0;flex:1">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="8">
+        <div onClick="{{ n.go }}" style="{{ n.style }}" style-hover="color:#EDE7DA">
+          <span style="opacity:.45;font-size:10px">{{ n.num }}</span><span>{{ n.label }}</span><span style="margin-left:auto;opacity:.4">{{ n.badge }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="padding:18px 26px 0;border-top:1px solid rgba(237,231,218,.12);display:flex;align-items:center;gap:10px">
+      <div style="width:30px;height:30px;border-radius:50%;background:{{ accent }};color:#171310;display:flex;align-items:center;justify-content:center;font:500 11px 'IBM Plex Mono',monospace">{{ userInitials }}</div>
+      <div>
+        <div style="font-size:12px;color:#EDE7DA">{{ userName }}</div>
+        <div style="font:400 9px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:rgba(237,231,218,.45);text-transform:uppercase;margin-top:3px">{{ roleLabel }}</div>
+      </div>
+    </div>
+  </div>
+  <!-- MAIN -->
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <!-- TOP BAR -->
+    <div style="flex:none;display:flex;align-items:center;gap:20px;padding:18px 36px;border-bottom:1px solid rgba(27,23,18,.14);background:#F1EDE3">
+      <div style="font:600 26px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em">{{ screenTitle }}</div>
+      <div style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.45);text-transform:uppercase">{{ screenNum }} / 08</div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
+        <input placeholder="Search accounts, deals, people…" style="width:280px;padding:9px 14px;border:1px solid rgba(27,23,18,.2);border-radius:2px;background:#FAF7F0;font:400 12px 'Helvetica Neue',sans-serif;outline:none;color:#1B1712">
+        <div style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:rgba(27,23,18,.5)">WED JUL 16 · ATL, GA</div>
+      </div>
+    </div>
+    <!-- DASHBOARD -->
+    <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="Dashboard" style="flex:1;overflow:auto;padding:32px 36px">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(27,23,18,.18);border-bottom:1px solid rgba(27,23,18,.18)">
+          <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+            <div style="padding:22px 24px 22px 0;border-right:1px solid rgba(27,23,18,.12);padding-left:24px">
+              <div style="font:400 9.5px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5);text-transform:uppercase">{{ k.label }}</div>
+              <div style="font:600 40px/1 'Cormorant Garamond',Georgia,serif;margin-top:12px">{{ k.value }}</div>
+              <div style="font-size:11px;color:rgba(27,23,18,.55);margin-top:8px">{{ k.sub }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:32px;margin-top:32px">
+          <div>
+            <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:16px">
+              <span style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">PIPELINE BY STAGE</span>
+              <span style="flex:1;height:1px;background:rgba(27,23,18,.14)"></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ stageBars }}" as="b" hint-placeholder-count="5">
+                <div style="display:grid;grid-template-columns:110px 1fr 76px;align-items:center;gap:14px">
+                  <div style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:rgba(27,23,18,.65);text-transform:uppercase">{{ b.name }}</div>
+                  <div style="height:22px;background:rgba(27,23,18,.07)"><div style="{{ b.fill }}"></div></div>
+                  <div style="font:400 11px 'IBM Plex Mono',monospace;text-align:right">{{ b.total }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:12px;margin:34px 0 14px">
+              <span style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">RECENT ACTIVITY</span>
+              <span style="flex:1;height:1px;background:rgba(27,23,18,.14)"></span>
+            </div>
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{ activity }}" as="a" hint-placeholder-count="5">
+                <div style="display:flex;gap:16px;padding:11px 0;border-bottom:1px solid rgba(27,23,18,.09);align-items:baseline">
+                  <div style="font:400 10px 'IBM Plex Mono',monospace;color:rgba(27,23,18,.45);width:64px;flex:none">{{ a.when }}</div>
+                  <div style="font-size:12.5px;line-height:1.45">{{ a.text }}</div>
+                  <div style="{{ a.chip }}">{{ a.kind }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:16px">
+              <span style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">UPCOMING SHOOT DAYS</span>
+              <span style="flex:1;height:1px;background:rgba(27,23,18,.14)"></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ shootDays }}" as="s" hint-placeholder-count="3">
+                <div style="background:#FAF7F0;border:1px solid rgba(27,23,18,.12);padding:14px 16px;display:flex;gap:14px;align-items:center">
+                  <div style="text-align:center;flex:none;width:44px">
+                    <div style="font:400 9px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:rgba(27,23,18,.5)">{{ s.month }}</div>
+                    <div style="font:600 24px/1 'Cormorant Garamond',Georgia,serif">{{ s.day }}</div>
+                  </div>
+                  <div style="flex:1">
+                    <div style="font-size:13px;font-weight:500">{{ s.title }}</div>
+                    <div style="font-size:11px;color:rgba(27,23,18,.55);margin-top:3px">{{ s.detail }}</div>
+                  </div>
+                  <div style="{{ s.chip }}">{{ s.status }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:12px;margin:30px 0 14px">
+              <span style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">GONE QUIET — 30+ DAYS</span>
+              <span style="flex:1;height:1px;background:rgba(27,23,18,.14)"></span>
+            </div>
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{ quiet }}" as="q" hint-placeholder-count="3">
+                <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(27,23,18,.09);font-size:12.5px">
+                  <span>{{ q.name }}</span>
+                  <span style="font:400 10px 'IBM Plex Mono',monospace;color:#A8552F">{{ q.days }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <!-- PIPELINE -->
+    <sc-if value="{{ isPipeline }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Pipeline" style="flex:1;overflow:auto;padding:26px 36px;display:flex;flex-direction:column">
+        <div style="display:flex;gap:18px;align-items:baseline;margin-bottom:20px">
+          <div style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:rgba(27,23,18,.55)">WEIGHTED FORECAST · Q3 — <span style="color:#1B1712">{{ weighted }}</span></div>
+          <div style="margin-left:auto;display:flex;gap:8px">
+            <div style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;padding:6px 12px;background:#1B1712;color:#EDE7DA">KANBAN</div>
+            <div style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;padding:6px 12px;border:1px solid rgba(27,23,18,.25);color:rgba(27,23,18,.6)">LIST</div>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;gap:14px;align-items:flex-start;min-height:0;overflow-x:auto;padding-bottom:8px">
+          <sc-for list="{{ stages }}" as="st" hint-placeholder-count="6">
+            <div style="flex:1 0 176px;min-width:176px;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:2px solid #1B1712">
+                <span style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.14em">{{ st.name }}</span>
+                <span style="font:400 10px 'IBM Plex Mono',monospace;color:rgba(27,23,18,.45)">{{ st.count }}</span>
+                <span style="margin-left:auto;font:400 10px 'IBM Plex Mono',monospace;color:rgba(27,23,18,.55)">{{ st.total }}</span>
+              </div>
+              <sc-for list="{{ st.deals }}" as="d" hint-placeholder-count="1">
+                <div style="background:#FAF7F0;border:1px solid rgba(27,23,18,.14);padding:14px;cursor:pointer;overflow:hidden" style-hover="border-color:#1B1712">
+                  <div style="font:600 17px/1.15 'Cormorant Garamond',Georgia,serif">{{ d.client }}</div>
+                  <div style="font-size:11px;color:rgba(27,23,18,.6);margin-top:4px;line-height:1.4">{{ d.project }}</div>
+                  <sc-if value="{{ d.partner }}" hint-placeholder-val="{{ false }}">
+                    <div style="font:400 9px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:rgba(27,23,18,.55);margin-top:8px">↳ {{ d.partner }}</div>
+                  </sc-if>
+                  <div style="display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap">
+                    <div style="{{ d.chip }}">{{ d.structure }}</div>
+                    <div style="margin-left:auto;font:500 11px 'IBM Plex Mono',monospace">{{ d.value }}</div>
+                    <div style="font:400 10px 'IBM Plex Mono',monospace;color:rgba(27,23,18,.45)">{{ d.prob }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <!-- ORGANIZATION DETAIL -->
+    <sc-if value="{{ isOrgs }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Organization" style="flex:1;overflow:auto;padding:32px 36px">
+        <div style="display:flex;align-items:flex-end;gap:20px;padding-bottom:22px;border-bottom:1px solid rgba(27,23,18,.18)">
+          <div>
+            <div style="font:400 9.5px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">ORGANIZATION — BRAND</div>
+            <div style="font:600 44px/1 'Cormorant Garamond',Georgia,serif;margin-top:8px">Fresh Thyme Market</div>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:4px">
+            <div style="font:400 9px 'IBM Plex Mono',monospace;letter-spacing:.1em;padding:5px 10px;border:1px solid rgba(27,23,18,.25)">GROCERY · MIDWEST</div>
+            <div style="font:400 9px 'IBM Plex Mono',monospace;letter-spacing:.1em;padding:5px 10px;border:1px solid rgba(27,23,18,.25)">500–1K EMPLOYEES</div>
+          </div>
+          <div style="margin-left:auto;text-align:right">
+            <div style="font:400 9.5px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">ICP FIT</div>
+            <div style="font:600 40px/1 'Cormorant Garamond',Georgia,serif;color:{{ accent }};margin-top:6px">84</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:0;margin:22px 0 30px">
+          <sc-for list="{{ lifecycle }}" as="l" hint-placeholder-count="6">
+            <div style="flex:1;text-align:center">
+              <div style="{{ l.dot }}"></div>
+              <div style="{{ l.label }}">{{ l.name }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:32px">
+          <div>
+            <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px">
+              <span style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">WARM PATHS INTO THIS ACCOUNT</span>
+              <span style="flex:1;height:1px;background:rgba(27,23,18,.14)"></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ warmPaths }}" as="w" hint-placeholder-count="3">
+                <div style="background:#FAF7F0;border:1px solid rgba(27,23,18,.12);padding:14px 16px;display:flex;align-items:center;gap:14px">
+                  <div style="width:32px;height:32px;border-radius:50%;background:#1B1712;color:#EDE7DA;display:flex;align-items:center;justify-content:center;font:500 10px 'IBM Plex Mono',monospace;flex:none">{{ w.init }}</div>
+                  <div style="flex:1">
+                    <div style="font-size:13px;font-weight:500">{{ w.who }}</div>
+                    <div style="font-size:11px;color:rgba(27,23,18,.55);margin-top:3px">{{ w.path }}</div>
+                  </div>
+                  <div style="font:400 9px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:{{ accent }}">{{ w.strength }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:12px;margin:30px 0 14px">
+              <span style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">DISCOVERY NOTES</span>
+              <span style="flex:1;height:1px;background:rgba(27,23,18,.14)"></span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(27,23,18,.12);border:1px solid rgba(27,23,18,.12)">
+              <sc-for list="{{ discovery }}" as="dd" hint-placeholder-count="4">
+                <div style="background:#FAF7F0;padding:14px 16px">
+                  <div style="font:400 9px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:rgba(27,23,18,.5);text-transform:uppercase">{{ dd.field }}</div>
+                  <div style="font-size:12.5px;margin-top:7px;line-height:1.45">{{ dd.value }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px">
+              <span style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">RELATED ORGANIZATIONS</span>
+              <span style="flex:1;height:1px;background:rgba(27,23,18,.14)"></span>
+            </div>
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{ relatedOrgs }}" as="r" hint-placeholder-count="2">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(27,23,18,.09)">
+                  <span style="font-size:13px">{{ r.name }}</span>
+                  <span style="font:400 9px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:rgba(27,23,18,.5);text-transform:uppercase">{{ r.rel }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:12px;margin:30px 0 14px">
+              <span style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">OPEN OPPORTUNITIES</span>
+              <span style="flex:1;height:1px;background:rgba(27,23,18,.14)"></span>
+            </div>
+            <div style="background:#FAF7F0;border:1px solid rgba(27,23,18,.14);padding:16px">
+              <div style="font:600 18px/1.15 'Cormorant Garamond',Georgia,serif">Seasonal campaign · 3 spots</div>
+              <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
+                <div style="font:400 9px 'IBM Plex Mono',monospace;letter-spacing:.1em;padding:4px 9px;border:1px solid rgba(27,23,18,.3)">DIRECT</div>
+                <div style="font:400 9px 'IBM Plex Mono',monospace;letter-spacing:.1em;padding:4px 9px;border:1px solid rgba(27,23,18,.3)">DISCOVERY</div>
+                <div style="margin-left:auto;font:500 12px 'IBM Plex Mono',monospace">{{ orgOppValue }}</div>
+              </div>
+              <div style="font-size:11px;color:rgba(27,23,18,.55);margin-top:10px">Next action — send treatment references · due Jul 22</div>
+            </div>
+            <div style="margin-top:20px;padding:14px 16px;border:1px dashed rgba(27,23,18,.3);font:400 10px/1.7 'IBM Plex Mono',monospace;letter-spacing:.06em;color:rgba(27,23,18,.55)">TAGS — austin-adjacent · healthy-retail · q4-campaign-cycle · zoominfo-enriched</div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <!-- PROJECT DETAIL -->
+    <sc-if value="{{ isProjects }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Project" style="flex:1;overflow:auto;padding:32px 36px">
+        <div style="display:flex;align-items:flex-end;gap:20px;padding-bottom:22px;border-bottom:1px solid rgba(27,23,18,.18)">
+          <div>
+            <div style="font:400 9.5px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">PROJECT 06 — WON MAY 30 · VIA FOUNDRY BRANDING</div>
+            <div style="font:600 44px/1 'Cormorant Garamond',Georgia,serif;margin-top:8px">Emberhaus — Brand Anthem</div>
+          </div>
+          <div style="margin-left:auto;text-align:right">
+            <div style="font:400 9.5px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">CONTRACT VALUE</div>
+            <div style="font:600 32px/1 'Cormorant Garamond',Georgia,serif;margin-top:6px">{{ projectValue }}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:0;margin:22px 0 30px">
+          <sc-for list="{{ phases }}" as="p" hint-placeholder-count="6">
+            <div style="flex:1;text-align:center">
+              <div style="{{ p.dot }}"></div>
+              <div style="{{ p.label }}">{{ p.name }}</div>
+              <div style="font:400 9px 'IBM Plex Mono',monospace;color:rgba(27,23,18,.4);margin-top:4px">{{ p.date }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:32px">
+          <div>
+            <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px">
+              <span style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">DELIVERABLES REGISTER</span>
+              <span style="flex:1;height:1px;background:rgba(27,23,18,.14)"></span>
+            </div>
+            <div style="display:flex;flex-direction:column">
+              <div style="display:grid;grid-template-columns:1fr 120px 80px 100px;gap:12px;padding:8px 0;border-bottom:2px solid #1B1712;font:400 9px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:rgba(27,23,18,.5)">
+                <span>ASSET</span><span>SPEC</span><span>DUE</span><span style="text-align:right">STATUS</span>
+              </div>
+              <sc-for list="{{ deliverables }}" as="del" hint-placeholder-count="5">
+                <div style="display:grid;grid-template-columns:1fr 120px 80px 100px;gap:12px;padding:12px 0;border-bottom:1px solid rgba(27,23,18,.09);align-items:center">
+                  <span style="font-size:13px">{{ del.name }}</span>
+                  <span style="font:400 10px 'IBM Plex Mono',monospace;color:rgba(27,23,18,.55)">{{ del.spec }}</span>
+                  <span style="font:400 10px 'IBM Plex Mono',monospace;color:rgba(27,23,18,.55)">{{ del.due }}</span>
+                  <span style="text-align:right"><span style="{{ del.chip }}">{{ del.status }}</span></span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:12px;margin:30px 0 14px">
+              <span style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">TASKS</span>
+              <span style="flex:1;height:1px;background:rgba(27,23,18,.14)"></span>
+            </div>
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{ tasks }}" as="t" hint-placeholder-count="4">
+                <div style="display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(27,23,18,.09)">
+                  <div style="{{ t.box }}"></div>
+                  <span style="{{ t.text }}">{{ t.name }}</span>
+                  <span style="margin-left:auto;font:400 10px 'IBM Plex Mono',monospace;color:rgba(27,23,18,.5)">{{ t.who }}</span>
+                  <span style="font:400 10px 'IBM Plex Mono',monospace;color:rgba(27,23,18,.4)">{{ t.due }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px">
+              <span style="font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(27,23,18,.5)">SHOOT DAYS &amp; CREW</span>
+              <span style="flex:1;height:1px;background:rgba(27,23,18,.14)"></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <sc-for list="{{ crewDays }}" as="c" hint-placeholder-count="2">
+                <div style="background:#FAF7F0;border:1px solid rgba(27,23,18,.12);padding:16px">
+                  <div style="display:flex;align-items:baseline;gap:10px">
+                    <span style="font:600 18px 'Cormorant Garamond',Georgia,serif">{{ c.date }}</span>
+                    <span style="font-size:11px;color:rgba(27,23,18,.55)">{{ c.loc }}</span>
+                    <span style="margin-left:auto"><span style="{{ c.chip }}">{{ c.status }}</span></span>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
+                    <sc-for list="{{ c.crew }}" as="m" hint-placeholder-count="3">
+                      <div style="font:400 9.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;padding:5px 10px;border:1px solid rgba(27,23,18,.2);background:#F1EDE3">{{ m }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top:20px;padding:14px 16px;background:#1B1712;color:#EDE7DA">
+              <div style="font:400 9px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:rgba(237,231,218,.5)">SCOPE SNAPSHOT — FROM ACCEPTED PROPOSAL V3</div>
+              <div style="font-size:12px;line-height:1.6;margin-top:8px;color:rgba(237,231,218,.85)">Anthem film + broadcast/social cutdowns. 2 shoot days, crew of 6, licensed track, 3 rounds of revisions. Acceptance snapshotted Jun 02.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <!-- PLACEHOLDER FOR UNBUILT MODULES -->
+    <sc-if value="{{ isPlaceholder }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Placeholder" style="flex:1;display:flex;align-items:center;justify-content:center">
+        <div style="text-align:center;max-width:420px">
+          <div style="font:600 34px/1.1 'Cormorant Garamond',Georgia,serif">{{ screenTitle }}</div>
+          <div style="font:400 10px/1.8 'IBM Plex Mono',monospace;letter-spacing:.12em;color:rgba(27,23,18,.5);margin-top:14px">SCOPED IN THE BRIEF — NOT YET DRAFTED.<br>TELL ME TO SKETCH THIS MODULE NEXT.</div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;role&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;owner&quot;,&quot;producer&quot;,&quot;contractor&quot;],&quot;default&quot;:&quot;owner&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Access (demo of row/column security)&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;options&quot;:[&quot;#B8823A&quot;,&quot;#A8552F&quot;,&quot;#6B7F4C&quot;,&quot;#3E5F63&quot;],&quot;default&quot;:&quot;#B8823A&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;}}">
+class Component extends DCLogic {
+  state = { screen: 'dashboard' };
+  renderVals() {
+    const accent = this.props.accent ?? '#B8823A';
+    const role = this.props.role ?? 'owner';
+    const hideMoney = role === 'contractor';
+    const M = (s) => hideMoney ? '· · · ·' : s;
+    const mono = "'IBM Plex Mono',monospace";
+    const chip = (fg, bg) => `font:400 8.5px ${mono};letter-spacing:.1em;padding:4px 8px;color:${fg};background:${bg};text-transform:uppercase;flex:none`;
+    const structChip = (s) => s === 'DIRECT' ? chip('#1B1712','rgba(27,23,18,.09)') : s === 'VIA AGENCY' ? chip('#5A4014', 'rgba(184,130,58,.18)') : chip('#3E5537','rgba(107,127,76,.18)');
+
+    const screens = [
+      ['dashboard','Dashboard','01'],['pipeline','Pipeline','02'],['orgs','Organizations','03'],
+      ['contacts','Contacts','04'],['proposals','Proposals','05'],['projects','Projects','06'],
+      ['calendar','Calendar','07'],['reports','Reports','08']
+    ];
+    const built = ['dashboard','pipeline','orgs','projects'];
+    const cur = screens.find(s => s[0] === this.state.screen) || screens[0];
+    const nav = screens.map(([id,label,num]) => ({
+      num, label: label.toUpperCase(), badge: built.includes(id) ? '' : '·',
+      go: () => this.setState({screen:id}),
+      style: `display:flex;align-items:baseline;gap:12px;padding:10px 24px;cursor:pointer;font:500 11px/1 ${mono};letter-spacing:.14em;color:${this.state.screen===id?accent:'rgba(237,231,218,.5)'};border-left:2px solid ${this.state.screen===id?accent:'transparent'}`
+    }));
+
+    const stagesData = [
+      ['IDENTIFIED', [
+        {client:'Perkin & Co', project:'Recruiting film — culture piece', structure:'DIRECT', v:38000, prob:10},
+        {client:'South Creamery', project:'Social clip package · monthly', partner:'via HATCH & CO', structure:'REFERRED', v:24000, prob:10}
+      ]],
+      ['CONTACTED', [
+        {client:'Klee Kids', project:'Product launch film', partner:'via FOUNDRY BRANDING', structure:'VIA AGENCY', v:65000, prob:20}
+      ]],
+      ['DISCOVERY', [
+        {client:'Fresh Thyme Market', project:'Seasonal campaign · 3 spots', structure:'DIRECT', v:120000, prob:40},
+        {client:'The Rose', project:'Brand anthem', partner:'via DANT DESIGN CO', structure:'REFERRED', v:55000, prob:35}
+      ]],
+      ['PROPOSAL', [
+        {client:'Maggianos', project:'Web series · 6 episodes', partner:'via MERIDIAN AGENCY', structure:'VIA AGENCY', v:145000, prob:60}
+      ]],
+      ['NEGOTIATION', [
+        {client:'Boosterthon', project:'Event coverage + 3 verticals', structure:'DIRECT', v:48000, prob:75}
+      ]],
+      ['WON', [
+        {client:'Emberhaus', project:'Brand anthem', partner:'via FOUNDRY BRANDING', structure:'REFERRED', v:88000, prob:100}
+      ]]
+    ];
+    const fmt = (v) => '$' + (v >= 1000 ? Math.round(v/1000) + 'K' : v);
+    const stages = stagesData.map(([name, deals]) => ({
+      name, count: String(deals.length).padStart(2,'0'),
+      total: M(fmt(deals.reduce((a,d)=>a+d.v,0))),
+      deals: deals.map(d => ({...d, value: M(fmt(d.v)), prob: d.prob+'%', chip: structChip(d.structure)}))
+    }));
+    const weightedV = stagesData.flatMap(s=>s[1]).filter(d=>d.prob<100).reduce((a,d)=>a+d.v*d.prob/100,0);
+    const maxStage = Math.max(...stagesData.map(([,d])=>d.reduce((a,x)=>a+x.v,0)));
+    const stageBars = stagesData.filter(s=>s[0]!=='WON').map(([name,deals])=>{
+      const tot = deals.reduce((a,d)=>a+d.v,0);
+      return {name, total:M(fmt(tot)), fill:`height:100%;width:${Math.round(tot/maxStage*100)}%;background:${accent}`};
+    });
+
+    const kpis = [
+      {label:'Weighted pipeline', value:M('$'+Math.round(weightedV/1000)+'K'), sub:'7 open deals · Q3 forecast'},
+      {label:'Active projects', value:'06', sub:'2 in post · 1 shoot week'},
+      {label:'Proposals out', value:'02', sub:'Maggianos viewed 3× yesterday'},
+      {label:'Accounts gone quiet', value:'04', sub:'no touch in 30+ days'}
+    ];
+    const activity = [
+      {when:'2H AGO', text:'Maggianos proposal v2 viewed by Gina Torres (3rd view)', kind:'PROPOSAL', chip:chip('#5A4014','rgba(184,130,58,.18)')},
+      {when:'5H AGO', text:'Discovery call notes logged — Fresh Thyme Market', kind:'NOTE', chip:chip('#1B1712','rgba(27,23,18,.09)')},
+      {when:'YEST', text:'Boosterthon moved to Negotiation · close date Aug 8', kind:'STAGE', chip:chip('#3E5537','rgba(107,127,76,.18)')},
+      {when:'YEST', text:'Klee Kids intro email logged via BCC — Foundry thread', kind:'EMAIL', chip:chip('#1B1712','rgba(27,23,18,.09)')},
+      {when:'JUL 14', text:'Emberhaus rough cut uploaded · review round 1 opened', kind:'PROJECT', chip:chip('#3E5537','rgba(107,127,76,.18)')}
+    ];
+    const shootDays = [
+      {month:'JUL', day:'21', title:'Emberhaus — anthem, day 1 of 2', detail:'Ponce City Market · crew of 6', status:'CONFIRMED', chip:chip('#3E5537','rgba(107,127,76,.18)')},
+      {month:'JUL', day:'22', title:'Emberhaus — anthem, day 2 of 2', detail:'Farmstead location · crew of 6', status:'CONFIRMED', chip:chip('#3E5537','rgba(107,127,76,.18)')},
+      {month:'AUG', day:'04', title:'Boosterthon — event coverage', detail:'Pending contract · 2-cam + drone', status:'HOLD', chip:chip('#5A4014','rgba(184,130,58,.18)')}
+    ];
+    const quiet = [
+      {name:'Perkin & Co', days:'34 DAYS'},
+      {name:'Hatch & Co (partner)', days:'41 DAYS'},
+      {name:'South Creamery', days:'45 DAYS'},
+      {name:'Vela Athletics', days:'58 DAYS'}
+    ];
+
+    const lcSteps = ['Target','Researching','Engaged','Active client','Dormant','Do not pursue'];
+    const lcCur = 2;
+    const lifecycle = lcSteps.map((name,i)=>({
+      name: name.toUpperCase(),
+      dot:`width:10px;height:10px;border-radius:50%;margin:0 auto 8px;${i<lcCur?`background:rgba(27,23,18,.3)`:i===lcCur?`background:${accent};box-shadow:0 0 0 4px rgba(184,130,58,.2)`:`background:transparent;border:1px solid rgba(27,23,18,.3)`}`,
+      label:`font:${i===lcCur?'500':'400'} 9px ${mono};letter-spacing:.12em;color:${i===lcCur?'#1B1712':'rgba(27,23,18,.45)'}`
+    }));
+    const warmPaths = [
+      {init:'DW', who:'Dana Whitfield — Foundry Branding', path:'AOR contact → knows Marcus Lee, VP Brand at Fresh Thyme', strength:'STRONG'},
+      {init:'JR', who:'Jordan Reyes — The Rose (past client)', path:'Former colleague of Fresh Thyme CMO · 2019–2022', strength:'MEDIUM'},
+      {init:'SH', who:'Sam Holt — Sunday House BD', path:'Met brand manager at AAF Atlanta, Mar 2026', strength:'WEAK'}
+    ];
+    const discovery = [
+      {field:'Current video usage', value:'In-store screens + paid social; agency-produced, refreshed 2×/yr'},
+      {field:'Brand refresh timing', value:'New identity landing Q4 2026 — anthem opportunity'},
+      {field:'Budget cycle', value:'Fiscal year Feb–Jan · campaign budgets locked in Nov'},
+      {field:'Incumbents', value:'Midwest production co on retainer; no ATL presence'}
+    ];
+    const relatedOrgs = [
+      {name:'Foundry Branding', rel:'Agency of record'},
+      {name:'Hatch & Co', rel:'Referral source'},
+      {name:'Meridian Agency', rel:'Media buyer'}
+    ];
+
+    const phSteps = [['Pre-production','Jun 09'],['Production','Jul 21'],['Post','Jul 28'],['Review','Aug 15'],['Delivery','Aug 29'],['Closed','—']];
+    const phCur = 1;
+    const phases = phSteps.map(([name,date],i)=>({
+      name:name.toUpperCase(), date,
+      dot:`width:10px;height:10px;border-radius:50%;margin:0 auto 8px;${i<phCur?`background:rgba(27,23,18,.3)`:i===phCur?`background:${accent};box-shadow:0 0 0 4px rgba(184,130,58,.2)`:`background:transparent;border:1px solid rgba(27,23,18,.3)`}`,
+      label:`font:${i===phCur?'500':'400'} 9px ${mono};letter-spacing:.12em;color:${i===phCur?'#1B1712':'rgba(27,23,18,.45)'}`
+    }));
+    const dChip = (s) => s==='DELIVERED' ? chip('#3E5537','rgba(107,127,76,.18)') : s==='IN POST' ? chip('#5A4014','rgba(184,130,58,.18)') : chip('rgba(27,23,18,.55)','rgba(27,23,18,.07)');
+    const deliverables = [
+      {name:':60 anthem film', spec:'4K · 16:9 · master', due:'AUG 22', status:'IN POST'},
+      {name:':30 broadcast cut', spec:'HD · 16:9 · broadcast', due:'AUG 22', status:'IN POST'},
+      {name:':15 social cut', spec:'HD · 16:9', due:'AUG 26', status:'QUEUED'},
+      {name:'3× vertical cutdowns', spec:'9:16 · reels/tiktok', due:'AUG 26', status:'QUEUED'},
+      {name:'BTS stills package', spec:'25 retouched', due:'AUG 01', status:'DELIVERED'}
+    ].map(d=>({...d, chip:dChip(d.status)}));
+    const tasks = [
+      {name:'Pull selects from day 1 footage', who:'R. OKAFOR', due:'JUL 24', done:false},
+      {name:'License track — final confirmation', who:'S. HOLT', due:'JUL 25', done:false},
+      {name:'Location release — farmstead', who:'A. PRICE', due:'JUL 18', done:true},
+      {name:'Color reference deck to Foundry', who:'R. OKAFOR', due:'JUL 30', done:false}
+    ].map(t=>({...t,
+      box:`width:12px;height:12px;flex:none;border:1px solid rgba(27,23,18,.4);${t.done?`background:#1B1712`:''}`,
+      text:`font-size:13px;${t.done?'text-decoration:line-through;color:rgba(27,23,18,.4)':''}`
+    }));
+    const crewDays = [
+      {date:'Jul 21', loc:'Ponce City Market', status:'CONFIRMED', chip:chip('#3E5537','rgba(107,127,76,.18)'), crew:['A. PRICE — DIR','R. OKAFOR — DP','M. CHEN — AC','L. GRANT — GAFFER','T. VO — SOUND','K. DIAZ — PA']},
+      {date:'Jul 22', loc:'Farmstead, Dallas GA', status:'CONFIRMED', chip:chip('#3E5537','rgba(107,127,76,.18)'), crew:['A. PRICE — DIR','R. OKAFOR — DP','M. CHEN — AC','L. GRANT — GAFFER','T. VO — SOUND','K. DIAZ — PA']}
+    ];
+
+    return {
+      accent, nav,
+      userInitials: role==='contractor' ? 'MC' : role==='producer' ? 'AP' : 'SH',
+      userName: role==='contractor' ? 'Mia Chen' : role==='producer' ? 'Avery Price' : 'Sam Holt',
+      roleLabel: role==='contractor' ? 'Contractor · scoped' : role==='producer' ? 'Producer / PM' : 'Owner / Admin',
+      screenTitle: cur[1], screenNum: cur[2],
+      isDashboard: this.state.screen==='dashboard',
+      isPipeline: this.state.screen==='pipeline',
+      isOrgs: this.state.screen==='orgs',
+      isProjects: this.state.screen==='projects',
+      isPlaceholder: !built.includes(this.state.screen),
+      kpis, stageBars, activity, shootDays, quiet,
+      stages, weighted: M('$'+Math.round(weightedV/1000)+'K'),
+      lifecycle, warmPaths, discovery, relatedOrgs, orgOppValue: M('$120K'),
+      phases, deliverables, tasks, crewDays, projectValue: M('$88,000')
+    };
+  }
+}
+</script>
+</body>
+</html>
